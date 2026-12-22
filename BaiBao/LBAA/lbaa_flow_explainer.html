@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f3ee">
+  <title>LBAA — Flow xác thực RFID từng bước</title>
+  <style>
+    :root {
+      --ink: #182b3a;
+      --muted: #627482;
+      --blue: #235d83;
+      --blue-dark: #16445f;
+      --blue-pale: #e7f0f5;
+      --mint: #d9eee6;
+      --mint-dark: #27634f;
+      --paper: #fffefa;
+      --line: #d9e1df;
+      --amber: #936012;
+      --amber-pale: #fbf1d9;
+      --red: #9b4141;
+      --red-pale: #f9e9e7;
+      --shadow: 0 18px 50px rgba(30, 57, 66, .09);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: #f4f3ee;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; background: radial-gradient(circle at 8% 0%, #e9f1ed 0, transparent 32rem), #f4f3ee; }
+    button { font: inherit; }
+    .page { width: min(1180px, calc(100% - 36px)); margin: 0 auto; padding: 26px 0 44px; }
+    .topline { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 28px; }
+    .brand { display: flex; align-items: center; gap: 11px; color: var(--blue-dark); font-size: 13px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    .brand-mark { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 11px; background: var(--blue-dark); color: white; font-size: 15px; letter-spacing: 0; }
+    .paper-link { color: var(--muted); text-decoration: none; font-size: 13px; border-bottom: 1px solid #9bacae; padding-bottom: 3px; }
+    .paper-link:hover { color: var(--blue-dark); }
+
+    .intro { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 22px; margin-bottom: 22px; }
+    .eyebrow { color: var(--mint-dark); text-transform: uppercase; letter-spacing: .13em; font-weight: 800; font-size: 12px; margin: 0 0 10px; }
+    h1 { font-size: clamp(30px, 4.5vw, 52px); line-height: 1.04; letter-spacing: -.04em; margin: 0; max-width: 850px; }
+    .intro-copy { max-width: 720px; margin: 13px 0 0; color: var(--muted); font-size: 16px; line-height: 1.6; }
+    .badge { white-space: nowrap; border: 1px solid #c9ddd5; background: #edf6f1; color: #31634f; font-size: 12px; font-weight: 750; padding: 9px 12px; border-radius: 999px; }
+
+    .map { background: rgba(255,254,250,.78); border: 1px solid var(--line); border-radius: 18px; padding: 16px 18px; margin-bottom: 18px; box-shadow: 0 5px 18px rgba(30,57,66,.03); }
+    .map-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+    .map-title { margin: 0; color: var(--muted); font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; }
+    .map-status { color: #73818a; font-size: 12px; }
+    .party-flow { display: grid; grid-template-columns: 1fr 38px 1fr 38px 1fr 38px 1fr; align-items: center; gap: 8px; }
+    .party { border: 1px solid var(--line); border-radius: 13px; background: white; padding: 11px 13px; min-height: 64px; transition: .2s ease; }
+    .party strong { display: block; font-size: 14px; color: #3b5361; }
+    .party span { display: block; color: #7a8990; font-size: 11px; margin-top: 3px; }
+    .party.active { border-color: #4c9a7c; background: var(--mint); box-shadow: 0 0 0 3px rgba(76,154,124,.12); transform: translateY(-2px); }
+    .party.active strong { color: #205a45; }
+    .party.active span { color: #3b725d; }
+    .party-arrow { color: #91a39f; text-align: center; font-size: 18px; }
+    .party-arrow.active { color: var(--blue); font-weight: 900; }
+
+    .workbench { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 18px; align-items: stretch; }
+    .lesson { background: var(--paper); border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow); padding: clamp(20px, 3.4vw, 36px); min-height: 440px; }
+    .lesson-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; }
+    .phase { display: inline-flex; align-items: center; gap: 8px; color: var(--blue-dark); background: var(--blue-pale); border-radius: 999px; padding: 8px 12px; font-weight: 800; font-size: 12px; }
+    .phase-dot { width: 7px; height: 7px; background: #43856c; border-radius: 50%; }
+    .step-count { color: #89969a; font-size: 13px; font-variant-numeric: tabular-nums; }
+    h2 { font-size: clamp(24px, 3vw, 34px); line-height: 1.16; letter-spacing: -.025em; margin: 0 0 12px; }
+    .lead { margin: 0 0 20px; max-width: 760px; color: #536772; line-height: 1.65; font-size: 16px; }
+    .explain { border-left: 3px solid #72a88e; padding: 2px 0 2px 15px; color: #324b58; line-height: 1.6; margin: 18px 0; }
+    .explain strong { color: var(--blue-dark); }
+    .visual { border: 1px solid #e0e7e3; border-radius: 17px; padding: 17px; background: #f8faf7; margin: 16px 0; }
+    .visual-label { color: #75857f; text-transform: uppercase; letter-spacing: .1em; font-size: 10px; font-weight: 850; margin: 0 0 12px; }
+    .matrix-row { display: flex; justify-content: center; gap: 7px; margin: 6px auto; }
+    .matrix-cell { display: grid; place-items: center; min-width: 53px; height: 38px; border: 1px solid #cbd8d3; background: white; border-radius: 8px; color: #28556b; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; }
+    .matrix-wrap { position: relative; width: fit-content; margin: 0 auto; padding: 0 10px; }
+    .matrix-wrap::before, .matrix-wrap::after { content: ""; position: absolute; top: 2px; bottom: 2px; width: 6px; border-color: #4f7f78; border-style: solid; }
+    .matrix-wrap::before { left: 0; border-width: 1.5px 0 1.5px 1.5px; border-radius: 4px 0 0 4px; }
+    .matrix-wrap::after { right: 0; border-width: 1.5px 1.5px 1.5px 0; border-radius: 0 4px 4px 0; }
+    .matrix-caption { text-align: center; color: #63756f; font-size: 12px; margin: 12px auto 0; line-height: 1.5; max-width: 520px; }
+    .formula { display: inline-block; max-width: 100%; overflow-wrap: anywhere; padding: 10px 12px; border-radius: 9px; background: #eef3f1; color: #22495d; font: 13px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .data-flow { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 9px; padding: 12px 0; }
+    .data-pill { background: white; border: 1px solid #d4e0db; color: #244b5f; padding: 9px 12px; border-radius: 10px; font-size: 13px; font-weight: 750; }
+    .data-arrow { color: #75978b; font-size: 18px; }
+    .callout { margin-top: 16px; padding: 13px 15px; border-radius: 12px; background: var(--amber-pale); border: 1px solid #efdfb7; color: #70551e; font-size: 13px; line-height: 1.55; }
+    .callout.red { background: var(--red-pale); border-color: #edceca; color: #783b39; }
+    .callout.blue { background: #edf4f8; border-color: #d5e3eb; color: #365969; }
+    details { margin-top: 14px; color: #52656f; font-size: 13px; }
+    summary { color: var(--blue-dark); font-weight: 750; cursor: pointer; }
+    details p { line-height: 1.6; }
+    .side { display: flex; flex-direction: column; gap: 14px; }
+    .route-card, .glossary-card { border: 1px solid var(--line); background: rgba(255,254,250,.82); border-radius: 18px; padding: 18px; }
+    .side-label { margin: 0 0 12px; color: #82908f; font-size: 10px; font-weight: 850; text-transform: uppercase; letter-spacing: .12em; }
+    .route { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; min-height: 45px; }
+    .route-node { padding: 7px 9px; border-radius: 9px; background: #eef2ef; color: #536b70; font-size: 12px; font-weight: 750; }
+    .route-node.hot { background: var(--mint); color: #245b47; }
+    .route-arrow { color: #93a39f; font-size: 13px; }
+    .message { padding-top: 12px; margin-top: 13px; border-top: 1px solid #e5e9e5; color: #5d6f76; font-size: 12px; line-height: 1.55; }
+    .glossary { margin: 0; display: grid; gap: 11px; }
+    .glossary div { display: grid; grid-template-columns: 54px 1fr; gap: 7px; align-items: start; }
+    .glossary dt { color: var(--blue-dark); font-size: 12px; font-weight: 850; }
+    .glossary dd { margin: 0; color: #62747a; font-size: 12px; line-height: 1.45; }
+
+    .controls { display: flex; align-items: center; gap: 11px; margin-top: 18px; }
+    .control-btn { border: 0; border-radius: 12px; padding: 13px 18px; min-height: 48px; cursor: pointer; font-weight: 800; transition: .15s ease; }
+    .control-btn:focus-visible { outline: 3px solid #6ea48c; outline-offset: 3px; }
+    .primary { color: white; background: var(--blue-dark); box-shadow: 0 7px 14px rgba(22,68,95,.16); }
+    .primary:hover { background: #0f3851; transform: translateY(-1px); }
+    .secondary { color: var(--blue-dark); background: #eaf0ed; }
+    .secondary:hover:not(:disabled) { background: #dfeae5; }
+    .secondary:disabled { opacity: .45; cursor: not-allowed; }
+    .progress-wrap { display: flex; align-items: center; gap: 10px; flex: 1; margin-left: 8px; }
+    .progress { height: 6px; flex: 1; overflow: hidden; background: #e4e9e5; border-radius: 999px; }
+    .progress-bar { height: 100%; width: 0; background: #4a9275; border-radius: inherit; transition: width .25s ease; }
+    .progress-text { color: #7b898c; font-size: 11px; font-variant-numeric: tabular-nums; }
+    .bottom-note { margin: 15px 2px 0; color: #82908f; font-size: 11px; line-height: 1.5; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+    @media (max-width: 850px) {
+      .intro { grid-template-columns: 1fr; align-items: start; }
+      .badge { width: fit-content; }
+      .workbench { grid-template-columns: 1fr; }
+      .side { display: grid; grid-template-columns: 1fr 1fr; }
+      .party-flow { grid-template-columns: 1fr 24px 1fr; }
+      .party:nth-of-type(3) { grid-column: 1; }
+      .party:nth-of-type(4) { grid-column: 3; }
+      .party-arrow:nth-of-type(4) { display: none; }
+    }
+    @media (max-width: 560px) {
+      .page { width: min(100% - 22px, 1180px); padding-top: 15px; }
+      .topline { margin-bottom: 22px; }
+      .paper-link { font-size: 11px; }
+      .intro-copy { font-size: 14px; }
+      .map { padding: 13px; }
+      .party-flow { grid-template-columns: 1fr 22px 1fr; gap: 6px; }
+      .party { padding: 9px; min-height: 61px; }
+      .party strong { font-size: 12px; }
+      .party span { font-size: 10px; }
+      .lesson { padding: 19px; }
+      .side { grid-template-columns: 1fr; }
+      .controls { flex-wrap: wrap; }
+      .progress-wrap { order: 3; flex-basis: 100%; margin: 5px 0 0; }
+      .control-btn { flex: 1; }
+      .matrix-cell { min-width: 42px; height: 34px; font-size: 11px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="topline">
+      <div class="brand"><span class="brand-mark">L</span><span>Gia sư trực quan · LBAA</span></div>
+      <a class="paper-link" href="https://doi.org/10.1093/cybsec/tyaf004" target="_blank" rel="noreferrer">Mở bài báo gốc ↗</a>
+    </header>
+
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">RFID · Xác thực từng bước</p>
+        <h1 id="page-title">Ai làm gì trong flow LBAA?</h1>
+        <p class="intro-copy">Bấm từng bước để theo dõi RA chuẩn bị hệ thống, rồi thẻ T và máy chủ S trao đổi để xác thực nhau. Các con số triển khai mà bài chưa nêu sẽ được đánh dấu rõ.</p>
+      </div>
+      <div class="badge">9 bước · không cần dataset</div>
+    </section>
+
+    <section class="map" aria-label="Các bên tham gia">
+      <div class="map-top"><p class="map-title">Bản đồ các bên</p><span class="map-status" id="mapStatus">Chưa bắt đầu · nhấn nút để đi theo flow</span></div>
+      <div class="party-flow" id="partyFlow">
+        <div class="party" data-party="RA"><strong>RA</strong><span>cơ quan đăng ký</span></div>
+        <div class="party-arrow" data-arrow="ra-t">→</div>
+        <div class="party" data-party="T"><strong>T · thẻ RFID</strong><span>giữ thông tin đã cấp</span></div>
+        <div class="party-arrow" data-arrow="t-reader">⇄</div>
+        <div class="party" data-party="Reader"><strong>Reader</strong><span>đọc và chuyển tiếp</span></div>
+        <div class="party-arrow" data-arrow="reader-s">⇄</div>
+        <div class="party" data-party="S"><strong>S · backend</strong><span>máy chủ xác thực</span></div>
+      </div>
+    </section>
+
+    <div class="workbench">
+      <main class="lesson" aria-live="polite" aria-atomic="false">
+        <div class="lesson-head">
+          <span class="phase"><span class="phase-dot"></span><span id="phaseText">Sẵn sàng</span></span>
+          <span class="step-count" id="stepCount">0 / 9 bước</span>
+        </div>
+        <div id="lessonContent">
+          <h2>Sẵn sàng theo flow?</h2>
+          <p class="lead">Bắt đầu từ phần chuẩn bị. Mỗi lần bấm, trang sẽ nêu rõ bên nào đang làm việc, thông tin nào được tạo ra và thông điệp đi đâu.</p>
+          <div class="visual">
+            <p class="visual-label">Thứ tự lớn</p>
+            <div class="data-flow"><span class="data-pill">Setup</span><span class="data-arrow">→</span><span class="data-pill">Đăng ký</span><span class="data-arrow">→</span><span class="data-pill">Xác thực T ↔ S</span><span class="data-arrow">→</span><span class="data-pill">Khóa phiên</span></div>
+          </div>
+          <div class="callout blue">Ma trận bên dưới sẽ là sơ đồ ký hiệu để hiểu kích thước. Nó không phải ma trận số cụ thể do bài báo công bố.</div>
+        </div>
+        <div class="controls">
+          <button class="control-btn secondary" id="backBtn" type="button" disabled>← Trước</button>
+          <button class="control-btn primary" id="nextBtn" type="button">Bắt đầu flow</button>
+          <div class="progress-wrap" aria-label="Tiến độ flow">
+            <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+            <span class="progress-text" id="progressText">0%</span>
+          </div>
+        </div>
+        <p class="bottom-note">Cách đọc: phần “Bài viết” phản ánh mô tả trong bài; phần “Cần kiểm tra” là ghi chú tái lập, không phải kết luận rằng giao thức chắc chắn sai.</p>
+      </main>
+
+      <aside class="side">
+        <section class="route-card">
+          <p class="side-label">Đường đi ở bước này</p>
+          <div class="route" id="route"><span class="route-node">RA</span><span class="route-arrow">→</span><span class="route-node">T</span><span class="route-arrow">⇄</span><span class="route-node">Reader</span><span class="route-arrow">⇄</span><span class="route-node">S</span></div>
+          <div class="message" id="messageLabel">Sau đăng ký, reader chuyển tiếp tin giữa thẻ và máy chủ. Bài báo nói reader không thực hiện phép tính trong bảng chi phí LBAA.</div>
+        </section>
+        <section class="glossary-card">
+          <p class="side-label">Từ khóa nhanh</p>
+          <dl class="glossary">
+            <div><dt>RA</dt><dd>Registration Authority — cơ quan đăng ký.</dd></div>
+            <div><dt>T</dt><dd>Tag — thẻ RFID.</dd></div>
+            <div><dt>Reader</dt><dd>Đầu đọc RFID, chuyển tin giữa T và S.</dd></div>
+            <div><dt>S</dt><dd>Backend server — máy chủ phía sau.</dd></div>
+            <div><dt>H</dt><dd>Hàm băm: biến dữ liệu đầu vào thành một dấu kiểm tra ngắn.</dd></div>
+          </dl>
+        </section>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    const steps = [
+      {
+        phase: '1 · Setup', actor: ['RA'], arrows: ['ra-t'], route: ['RA', '→', 'Hệ thống'],
+        status: 'RA chuẩn bị tham số công khai', message: 'RA tạo A và công bố tham số lattice. H được cài trong T và được S dùng chung.',
+        title: 'RA tạo ma trận công khai A',
+        lead: 'A là một bảng số dùng làm tham số toán học chung. Bài ghi A có m hàng và n cột; mỗi ô là một phần tử tính theo modulo q.',
+        visual: `<div class="visual"><p class="visual-label">Minh họa hình dạng của A ∈ Z<sub>q</sub><sup>m×n</sup></p><div class="matrix-wrap" aria-label="Ma trận ký hiệu minh họa"><div class="matrix-row"><span class="matrix-cell">a₁₁</span><span class="matrix-cell">a₁₂</span><span class="matrix-cell">…</span><span class="matrix-cell">a₁ₙ</span></div><div class="matrix-row"><span class="matrix-cell">a₂₁</span><span class="matrix-cell">a₂₂</span><span class="matrix-cell">…</span><span class="matrix-cell">a₂ₙ</span></div><div class="matrix-row"><span class="matrix-cell">⋮</span><span class="matrix-cell">⋮</span><span class="matrix-cell">⋱</span><span class="matrix-cell">⋮</span></div><div class="matrix-row"><span class="matrix-cell">aₘ₁</span><span class="matrix-cell">aₘ₂</span><span class="matrix-cell">…</span><span class="matrix-cell">aₘₙ</span></div></div><p class="matrix-caption">m = số hàng · n = số cột · q = số dùng làm mốc modulo. Các aᵢⱼ chỉ là ký hiệu cho từng ô, không phải số liệu triển khai.</p></div>`,
+        explanation: '<strong>Nói đơn giản:</strong> A không chứa tên hay mã định danh thẻ. Nó là “bảng số nền” để các phép tính sau dùng chung. Hàm H cũng được cài ở thẻ và máy chủ để tạo dấu kiểm tra.',
+        warning: 'Bài không đưa bộ giá trị triển khai cụ thể cho m, n, q hoặc từng ô của A. Vì vậy hình này chỉ minh họa cấu trúc, không phải bộ tham số của tác giả.',
+        exact: 'Ký hiệu tác giả in: A ∈ Z_q^{m×n}. “Modulo q” là phép tính có quy tắc quay vòng theo q; ví dụ số minh họa thôi: nếu q=7 thì 8 ≡ 1 (mod 7). q=7 không phải tham số của bài báo.'
+      },
+      {
+        phase: '2 · Đăng ký máy chủ · tạo bí mật', actor: ['S'], arrows: [], route: ['A công khai', '→', 'S tạo X₀, s₁', '→ tính →', 'S₀, S₁'],
+        status: 'S tạo X₀, s₁ rồi tính S₀, S₁', message: 'X₀ và s₁ là bí mật S. S kết hợp chúng với A để tính các giá trị đăng ký S₀, S₁.',
+        title: 'S tạo X₀ — ma trận bí mật của máy chủ',
+        lead: 'Sau khi RA công bố A, máy chủ S tự chọn ma trận X₀ và vector s₁ làm bí mật. S dùng chúng để tính S₀ và S₁ trước khi đăng ký thẻ nào.',
+        visual: '<div class="visual"><p class="visual-label">Ma trận X₀ · hình dạng m hàng × m cột</p><div class="matrix-wrap"><div class="matrix-row"><span class="matrix-cell">x₁₁</span><span class="matrix-cell">x₁₂</span><span class="matrix-cell">…</span><span class="matrix-cell">x₁ₘ</span></div><div class="matrix-row"><span class="matrix-cell">x₂₁</span><span class="matrix-cell">x₂₂</span><span class="matrix-cell">…</span><span class="matrix-cell">x₂ₘ</span></div><div class="matrix-row"><span class="matrix-cell">⋮</span><span class="matrix-cell">⋮</span><span class="matrix-cell">⋱</span><span class="matrix-cell">⋮</span></div><div class="matrix-row"><span class="matrix-cell">xₘ₁</span><span class="matrix-cell">xₘ₂</span><span class="matrix-cell">…</span><span class="matrix-cell">xₘₘ</span></div></div><p class="matrix-caption">Các xᵢⱼ là ô ký hiệu, không phải số bí mật thật. Bài không công bố bộ giá trị triển khai.</p><div class="data-flow"><span class="data-pill">A (công khai)</span><span class="data-arrow">+</span><span class="data-pill">X₀, s₁ (bí mật S)</span><span class="data-arrow">→</span><span class="data-pill">S₀ = X₀A<br>S₁ = s₁A</span></div></div>',
+        explanation: '<strong>Vì sao ở bước đăng ký?</strong> S phải tạo các giá trị S₀, S₁ trước khi RA đăng ký thẻ; RA dùng S₀, S₁ để tạo dữ liệu riêng từng thẻ. X₀ không phải ID của thẻ và không được gửi cho RA.',
+        warning: 'S dùng X₀⁻¹ ở bước xác thực sau. Bài chưa nói rõ cách bảo đảm X₀ có nghịch đảo; đó là một điểm cần kiểm tra khi tái lập.',
+        exact: 'Bài ghi X₀ ∈ Z_q^{m×m}, s₁ ∈ Z_q^{1×m}, S₀ = X₀A và S₁ = s₁A. Các ô xᵢⱼ ở trên chỉ minh họa ma trận, không phải tham số bài báo.'
+      },
+      {
+        phase: '3 · Đăng ký máy chủ · gửi cho RA', actor: ['S', 'RA'], arrows: [], route: ['S', '→ kênh an toàn →', 'RA'],
+        status: 'S gửi S₀, S₁; RA lưu chúng', message: 'S chỉ gửi cặp giá trị đã tính (S₀,S₁) cho RA qua kênh an toàn; X₀ và s₁ vẫn là bí mật của S.',
+        title: 'RA nhận S₀, S₁ — không nhận X₀',
+        lead: 'Bước này tách rõ bí mật máy chủ khỏi dữ liệu đăng ký mà RA cần. RA lưu S₀ và S₁ trong cơ sở dữ liệu an toàn để dùng khi cấp dữ liệu cho thẻ.',
+        visual: '<div class="visual"><p class="visual-label">Luồng gửi và lưu</p><div class="data-flow"><span class="data-pill">S giữ X₀, s₁</span><span class="data-arrow">tính trước đó →</span><span class="data-pill">(S₀,S₁)</span><span class="data-arrow">→ kênh an toàn →</span><span class="data-pill">RA lưu CSDL</span></div><p class="matrix-caption">CSDL = cơ sở dữ liệu. X₀ và s₁ không nằm trong gói được gửi ở bước này.</p></div>',
+        explanation: '<strong>Điểm cần nhớ khi kể:</strong> S tạo bí mật ở lượt trước; ở đây S gửi các giá trị dẫn xuất S₀, S₁ cho RA. Sau đó mới đến đăng ký từng thẻ T.',
+        exact: 'Bài mô tả S gửi (S₀,S₁) qua kênh an toàn và RA lưu chúng trong cơ sở dữ liệu an toàn.'
+      },
+      {
+        phase: '4 · Đăng ký thẻ', actor: ['RA', 'T'], arrows: ['ra-t'], route: ['RA', '→ cấp bộ ba →', 'T'],
+        status: 'RA cấp dữ liệu cho một thẻ T', message: 'RA tạo IDₜ, Ψₜ, φ và ghi bộ ba vào bộ nhớ thẻ.',
+        title: 'RA đăng ký từng thẻ riêng',
+        lead: 'Với mỗi thẻ T, RA sinh ngẫu nhiên một vector mới xₜ, rồi dùng vector đó để tính ba giá trị mà thẻ sẽ giữ. Ở đây “chọn ngẫu nhiên” nên hiểu là tạo/lấy mẫu một giá trị mới, không phải chọn từ một danh sách vector đã có sẵn.',
+        visual: '<div class="visual"><p class="visual-label">RA tạo vector riêng cho từng thẻ</p><div class="matrix-wrap"><div class="matrix-row"><span class="matrix-cell">xₜ₁</span><span class="matrix-cell">xₜ₂</span><span class="matrix-cell">…</span><span class="matrix-cell">xₜₙ</span></div></div><p class="matrix-caption">Minh họa dạng vector hàng [xₜ₁, xₜ₂, …, xₜₙ]. Đây chỉ là hình dung; bài viết ký hiệu xₜ ∈ Zqⁿˣ¹ (vector cột).</p><div class="data-flow"><span class="data-pill">RA sinh xₜ mới</span><span class="data-arrow">→ tính →</span><span class="data-pill">IDₜ = Axₜ<br>Ψₜ = S₀xₜ<br>φ = S₁xₜ</span><span class="data-arrow">→ ghi →</span><span class="data-pill">Bộ nhớ T</span></div><p class="matrix-caption">Bài nói xₜ là ngẫu nhiên và duy nhất cho thẻ; không mô tả bộ sinh ngẫu nhiên hay cách sinh từng thành phần cụ thể.</p></div>',
+        explanation: '<strong>Ý chính:</strong> RA tính xong bộ ba rồi ghi cả (IDₜ, Ψₜ, φ) vào bộ nhớ của T. Vì vậy, sau đăng ký, T đã có Ψₜ để dùng ở bước xác thực. “Sinh ngẫu nhiên” ở đây không có nghĩa RA đã chuẩn bị sẵn danh sách rồi mới bốc một vector. Tuy vậy, bài không cho đủ chi tiết để tái tạo chính xác cách sinh xₜ trong một chương trình.',
+        warning: 'Bài ghi xₜ có kích thước n×1 ở đoạn đăng ký, nhưng Bảng ký hiệu ghi m×1. Đừng tự chọn một kích thước mà không nêu đây là giả định.',
+        exact: 'Bài mô tả IDₜ = Axₜ, Ψₜ = S₀xₜ và φ = S₁xₜ; bộ ba (IDₜ, Ψₜ, φ) được lưu trong bộ nhớ an toàn của T.'
+      },
+      {
+        phase: '5 · Xác thực · lượt 1', actor: ['S', 'Reader', 'T'], arrows: ['t-reader', 'reader-s'], route: ['S', '→', 'Reader', '→', 'T'],
+        status: 'S gửi r₁ cho T', message: 'r₁ là giá trị ngẫu nhiên mới do S tạo trong phiên này.',
+        title: 'S mở đầu phiên bằng r₁',
+        lead: 'S tạo r₁ rồi gửi qua reader đến thẻ T. Bài gọi r₁ là vector ngẫu nhiên; ở mức trực quan, hãy xem nó như một thử thách mới cho lượt xác thực.',
+        visual: '<div class="visual"><p class="visual-label">Thông điệp 1</p><div class="data-flow"><span class="data-pill">S tạo r₁</span><span class="data-arrow">→</span><span class="data-pill">Reader chuyển tiếp</span><span class="data-arrow">→</span><span class="data-pill">T nhận r₁</span></div></div>',
+        explanation: '<strong>Ai tạo?</strong> S. Reader không tạo giá trị mật mã ở bước này; reader chỉ chuyển tin.',
+        exact: 'Bước 1 của bài: S chọn r₁ ngẫu nhiên và gửi nó cho T.'
+      },
+      {
+        phase: '6 · Xác thực · lượt 2', actor: ['T', 'Reader', 'S'], arrows: ['t-reader', 'reader-s'], route: ['T tạo phản hồi', '→', 'Reader', '→', 'S'],
+        status: 'T tạo phản hồi gửi cho S', message: 'T chọn r₂, r₃; tạo Ψ′ₜ và γ; gửi (Ψ′ₜ, γ, r₃).',
+        title: 'T làm mới dữ liệu rồi phản hồi',
+        lead: 'T đã có Ψₜ trong bộ nhớ từ lúc RA đăng ký thẻ. Ở phiên này, T tự tạo r₂, r₃ rồi dùng r₂ làm mù Ψₜ để tính Ψ′ₜ = r₂Ψₜ. Dấu phẩy ′ nghĩa là giá trị đã được biến đổi cho phiên hiện tại; không phải một giá trị RA gửi thêm lúc này.',
+        visual: '<div class="visual"><p class="visual-label">T lấy dữ liệu đã lưu và tạo bản dùng cho phiên này</p><div class="data-flow"><span class="data-pill">T đã lưu Ψₜ<br>(RA ghi lúc đăng ký)</span><span class="data-arrow">+</span><span class="data-pill">T tạo r₂</span><span class="data-arrow">→ tính →</span><span class="data-pill">Ψ′ₜ = r₂Ψₜ</span><span class="data-arrow">→ gửi →</span><span class="data-pill">S</span></div><p class="matrix-caption">Thông điệp T → S còn có γ và r₃. Dấu ′ ở Ψ′ₜ chỉ phiên bản đã biến đổi.</p></div>',
+        explanation: '<strong>Nói theo thứ tự:</strong> (1) RA tính Ψₜ và ghi nó vào bộ nhớ thẻ; (2) sau này T đọc Ψₜ, tự sinh r₂ cho phiên hiện tại, rồi tính Ψ′ₜ = r₂Ψₜ; (3) T gửi Ψ′ₜ cho S qua Reader. Như vậy RA tạo Ψₜ ban đầu, còn T tạo Ψ′ₜ trong phiên xác thực. γ giúp S kiểm tra phản hồi có khớp thử thách của phiên này không.',
+        warning: 'Trong bước xác thực, bài in r₂ ∈ Zq^{1×m}; Bảng ký hiệu ghi kích thước và bên tạo r₁–r₃ khác với phần mô tả bước. Đây là điểm cần đối chiếu khi tái lập.',
+        exact: 'Bài ghi ID′ₜ = r₂IDₜ, Ψ′ₜ = r₂Ψₜ, φ′ₜ = r₂φ; γ = H(ID′ₜ || r₁ || r₃), rồi gửi (Ψ′ₜ, γ, r₃) cho S. Bài ghi công thức này; tính nhất quán kích thước của các vector cần kiểm tra riêng.'
+      },
+      {
+        phase: '7 · Xác thực · lượt 3', actor: ['S', 'Reader', 'T'], arrows: ['reader-s', 't-reader'], route: ['S kiểm tra γ', '→ nếu đạt →', 'Reader', '→', 'T'],
+        status: 'S kiểm tra T, rồi gửi r₄ và λ', message: 'Nếu γ′ = γ, S chấp nhận T theo mô tả của tác giả; sau đó S gửi (r₄, λ) cho T.',
+        title: 'S kiểm tra γ và trả lời T',
+        lead: 'S dùng X₀⁻¹ cùng Ψ′ₜ để tính lại giá trị cần kiểm tra, rồi tạo γ′. Nếu γ′ trùng γ, S chấp nhận T và gửi phản hồi của máy chủ.',
+        visual: '<div class="visual"><p class="visual-label">Thông điệp 3 · S → T</p><div class="data-flow"><span class="data-pill">S so sánh γ′ với γ</span><span class="data-arrow">→ nếu trùng →</span><span class="data-pill">r₄</span><span class="data-pill">λ</span><span class="data-arrow">→ qua Reader →</span><span class="data-pill">T</span></div></div>',
+        explanation: '<strong>X₀⁻¹</strong> đọc là “nghịch đảo của X₀” — phép dùng để đảo phép nhân với X₀, nếu nghịch đảo tồn tại.',
+        warning: 'Bài chọn X₀ ngẫu nhiên rồi dùng X₀⁻¹, nhưng chưa nói điều kiện/cách bảo đảm X₀ khả nghịch. Ghi đây là chỗ thiếu khi mô tả triển khai, chưa vội kết luận giao thức sai.',
+        exact: 'Nếu phép so sánh thất bại thì S dừng phiên. Nếu thành công, bài mô tả S tạo r₄, tính λ rồi gửi (r₄,λ) cho T.'
+      },
+      {
+        phase: '8 · Xác thực · lượt 4', actor: ['T'], arrows: [], route: ['T kiểm tra tại chỗ'],
+        status: 'T kiểm tra λ′ có bằng λ không', message: 'Nếu λ′ = λ, T chấp nhận S; nếu không, T dừng phiên.',
+        title: 'T kiểm tra phản hồi của S',
+        lead: 'T dùng dữ liệu trong bộ nhớ cùng r₃, r₄ để tự tính λ′ rồi so sánh với λ vừa nhận.',
+        visual: '<div class="visual"><p class="visual-label">Quyết định của T</p><div class="data-flow"><span class="data-pill">λ′</span><span class="data-arrow">so sánh</span><span class="data-pill">λ</span><span class="data-arrow">→</span><span class="data-pill">bằng nhau: T chấp nhận S</span></div></div>',
+        explanation: '<strong>Đây là chiều xác thực ngược:</strong> trước đó S đã kiểm tra T; bây giờ T kiểm tra S.',
+        exact: 'Bài ghi λ′ = H(r₃ || r₄ || φ′ₜ); T chấp nhận S nếu λ′ bằng λ.'
+      },
+      {
+        phase: '9 · Khóa phiên', actor: ['T', 'S'], arrows: ['t-reader', 'reader-s'], route: ['T có λ′', '⇄', 'S có λ'],
+        status: 'Tác giả gọi λ là khóa phiên', message: 'Bài nói λ = λ′ và hai bên dùng giá trị này làm khóa phiên cho liên lạc.',
+        title: 'Khóa phiên — và một điểm cần nêu',
+        lead: 'Khóa phiên là giá trị bí mật hai bên định dùng để bảo vệ liên lạc trong phiên đó. Tác giả nói T dùng λ′ và S dùng λ.',
+        visual: '<div class="visual"><p class="visual-label">Tuyên bố trong bài</p><div class="data-flow"><span class="data-pill">T: λ′</span><span class="data-arrow">=</span><span class="data-pill">S: λ</span><span class="data-arrow">→</span><span class="data-pill">khóa phiên SK</span></div><p class="matrix-caption">SK = session key, tức khóa phiên.</p></div>',
+        explanation: '<strong>Nhận xét cần phân biệt:</strong> S đã gửi λ cùng r₄ qua kênh công khai. Nếu gửi nguyên vẹn, người nghe lén có thể đọc λ; bài chưa giải thích cách bảo vệ nó ở thông điệp này.',
+        warning: 'Tác giả tuyên bố λ là khóa phiên; việc λ được gửi công khai khiến cách dùng này cần được kiểm tra. Đây là nhận xét về mô tả trong bài, không phải kết luận đã kiểm chứng bằng triển khai.',
+        exact: 'Mục Key agreement nói dùng λ và λ′ làm SK; bước xác thực trước đó mô tả S gửi cặp (r₄, λ) cho T.'
+      }
+    ];
+
+    const content = document.getElementById('lessonContent');
+    const nextBtn = document.getElementById('nextBtn');
+    const backBtn = document.getElementById('backBtn');
+    const phaseText = document.getElementById('phaseText');
+    const stepCount = document.getElementById('stepCount');
+    const progressBar = document.getElementById('progressBar');
+    const progressText = document.getElementById('progressText');
+    const mapStatus = document.getElementById('mapStatus');
+    const route = document.getElementById('route');
+    const messageLabel = document.getElementById('messageLabel');
+    let current = -1;
+
+    function render() {
+      const step = steps[current];
+      document.querySelectorAll('.party').forEach(node => node.classList.toggle('active', Boolean(step && step.actor.includes(node.dataset.party))));
+      document.querySelectorAll('.party-arrow').forEach(node => node.classList.toggle('active', Boolean(step && step.arrows.includes(node.dataset.arrow))));
+      if (!step) {
+        phaseText.textContent = 'Sẵn sàng';
+        stepCount.textContent = `0 / ${steps.length} bước`;
+        progressBar.style.width = '0%';
+        progressText.textContent = '0%';
+        mapStatus.textContent = 'Chưa bắt đầu · nhấn nút để đi theo flow';
+        route.innerHTML = '<span class="route-node">RA</span><span class="route-arrow">→</span><span class="route-node">T</span><span class="route-arrow">⇄</span><span class="route-node">Reader</span><span class="route-arrow">⇄</span><span class="route-node">S</span>';
+        messageLabel.textContent = 'Sau đăng ký, reader chuyển tiếp tin giữa thẻ và máy chủ. Bài báo nói reader không thực hiện phép tính trong bảng chi phí LBAA.';
+        content.innerHTML = '<h2>Sẵn sàng theo flow?</h2><p class="lead">Bắt đầu từ phần chuẩn bị. Mỗi lần bấm, trang sẽ nêu rõ bên nào đang làm việc, thông tin nào được tạo ra và thông điệp đi đâu.</p><div class="visual"><p class="visual-label">Thứ tự lớn</p><div class="data-flow"><span class="data-pill">Setup</span><span class="data-arrow">→</span><span class="data-pill">Đăng ký</span><span class="data-arrow">→</span><span class="data-pill">Xác thực T ↔ S</span><span class="data-arrow">→</span><span class="data-pill">Khóa phiên</span></div></div><div class="callout blue">Ma trận bên dưới sẽ là sơ đồ ký hiệu để hiểu kích thước. Nó không phải ma trận số cụ thể do bài báo công bố.</div>';
+        backBtn.disabled = true;
+        nextBtn.textContent = 'Bắt đầu flow';
+        return;
+      }
+      phaseText.textContent = step.phase;
+      stepCount.textContent = `${current + 1} / ${steps.length} bước`;
+      const percent = Math.round(((current + 1) / steps.length) * 100);
+      progressBar.style.width = `${percent}%`;
+      progressText.textContent = `${percent}%`;
+      mapStatus.textContent = step.status;
+      route.innerHTML = step.route.map((part, i) => part.includes('→') || part.includes('⇄') ? `<span class="route-arrow">${part}</span>` : `<span class="route-node ${i === 0 || i === step.route.length - 1 ? 'hot' : ''}">${part}</span>`).join('');
+      messageLabel.textContent = step.message;
+      const warning = step.warning ? `<div class="callout ${current === 7 ? 'red' : ''}"><strong>Cần kiểm tra:</strong> ${step.warning}</div>` : '';
+      const exact = step.exact ? `<details><summary>Xem cách bài báo ký hiệu bước này</summary><p>${step.exact}</p></details>` : '';
+      content.innerHTML = `<h2>${step.title}</h2><p class="lead">${step.lead}</p>${step.visual}<p class="explain">${step.explanation}</p>${warning}${exact}`;
+      backBtn.disabled = current === 0;
+      nextBtn.textContent = current === steps.length - 1 ? 'Xem lại từ đầu' : 'Tiếp bước →';
+    }
+
+    nextBtn.addEventListener('click', () => {
+      if (current === steps.length - 1) current = -1;
+      else current += 1;
+      render();
+    });
+    backBtn.addEventListener('click', () => { if (current > 0) { current -= 1; render(); } });
+    render();
+  </script>
+</body>
+</html>

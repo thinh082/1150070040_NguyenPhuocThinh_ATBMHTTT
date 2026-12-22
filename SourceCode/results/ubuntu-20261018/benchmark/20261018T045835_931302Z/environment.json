@@ -1,0 +1,96 @@
+{
+  "timestamp_utc": "2026-10-18T04:58:35.931859+00:00",
+  "os": "Linux-7.0.0-38-generic-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "openssl_path": "/opt/openssl-3.5/bin/openssl",
+  "openssl_version": "OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026)\nbuilt on: Thu Oct 15 15:30:14 2026 UTC\nplatform: linux-x86_64\noptions:  bn(64,64)\ncompiler: gcc -fPIC -pthread -m64 -Wa,--noexecstack -Wall -O3 -DOPENSSL_USE_NODELETE -DL_ENDIAN -DOPENSSL_PIC -DOPENSSL_BUILDING_OPENSSL -DNDEBUG\nOPENSSLDIR: \"/opt/openssl-3.5/ssl\"\nENGINESDIR: \"/opt/openssl-3.5/lib/engines-3\"\nMODULESDIR: \"/opt/openssl-3.5/lib/ossl-modules\"\nSeeding source: os-specific\nCPUINFO: OPENSSL_ia32cap=0xfef83203078bffff:0x00400004219c01ab:0x0000000000000000:0x0000000000000000:0x0000000000000000",
+  "providers": "Providers:\n  default\n    name: OpenSSL Default Provider\n    version: 3.5.9\n    status: active",
+  "cpu": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           45 bits physical, 48 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  2\nOn-line CPU(s) list:                     0,1\nVendor ID:                               AuthenticAMD\nModel name:                              AMD Ryzen 5 5500U with Radeon Graphics\nCPU family:                              23\nModel:                                   104\nThread(s) per core:                      1\nCore(s) per socket:                      2\nSocket(s):                               1\nStepping:                                1\nBogoMIPS:                                4191.99\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology tsc_reliable nonstop_tsc cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext ssbd ibpb vmmcall fsgsbase tsc_adjust bmi1 avx2 smep bmi2 rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 clzero arat umip rdpid overflow_recov succor\nHypervisor vendor:                       VMware\nVirtualization type:                     full\nL1d cache:                               64 KiB (2 instances)\nL1i cache:                               64 KiB (2 instances)\nL2 cache:                                1 MiB (2 instances)\nL3 cache:                                4 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0,1\nVulnerability Gather data sampling:      Not affected\nVulnerability Ghostwrite:                Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Old microcode:             Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Mitigation; untrained return thunk; SMT disabled\nVulnerability Spec rstack overflow:      Mitigation; SMT disabled\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Retpolines; IBPB conditional; STIBP disabled; RSB filling; PBRSB-eIBRS Not affected; BHI Not affected\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Not affected\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Not affected",
+  "memory": "total        used        free      shared  buff/cache   available\nMem:      4202094592  1511964672   804552704    46915584  2187677696  2690129920\nSwap:     3682594816           0  3682594816",
+  "git_commit": "9a7c892924cf912790d69a70e30743f7dbfb808d",
+  "git_status": "",
+  "openssl_environment": {
+    "OPENSSL_CONF": null,
+    "OPENSSL_MODULES": null,
+    "OPENSSL_ENGINES": null
+  },
+  "configuration": {
+    "rounds": 3,
+    "iterations": 100,
+    "warmup": 3,
+    "seed": 2026,
+    "sizes": [
+      1024,
+      65536,
+      1048576
+    ]
+  },
+  "algorithms": {
+    "rsa-pss": {
+      "description": "RSA-3072 / PSS / SHA-256 / MGF1-SHA256 / salt 32 bytes",
+      "keygen": [
+        "-algorithm",
+        "RSA",
+        "-pkeyopt",
+        "rsa_keygen_bits:3072"
+      ],
+      "signature_options": [
+        "-digest",
+        "sha256",
+        "-pkeyopt",
+        "rsa_padding_mode:pss",
+        "-pkeyopt",
+        "rsa_pss_saltlen:32",
+        "-pkeyopt",
+        "rsa_mgf1_md:sha256"
+      ]
+    },
+    "ecdsa": {
+      "description": "ECDSA / P-256 (prime256v1) / SHA-256",
+      "keygen": [
+        "-algorithm",
+        "EC",
+        "-pkeyopt",
+        "ec_paramgen_curve:prime256v1"
+      ],
+      "signature_options": [
+        "-digest",
+        "sha256"
+      ]
+    },
+    "ml-dsa": {
+      "description": "ML-DSA-44 / pure / empty context / randomized signing",
+      "keygen": [
+        "-algorithm",
+        "ML-DSA-44"
+      ],
+      "signature_options": []
+    }
+  },
+  "measurement": "end-to-end OpenSSL subprocess command latency, milliseconds",
+  "limitations": [
+    "VM/host scheduling and CPU frequency affect latency",
+    "Warm filesystem caches; no CPU pinning or forced power mode",
+    "One fresh key pair per algorithm per round; keygen not timed",
+    "No equivalence claim about post-quantum security levels"
+  ],
+  "status": "completed",
+  "documents": [
+    {
+      "id": "synthetic-1024",
+      "bytes": 1024,
+      "sha256": "98e9180dc88d3bda9afe1961a6a96e3ad23e197f378ff842f2e3e3fb9cbb03a4"
+    },
+    {
+      "id": "synthetic-65536",
+      "bytes": 65536,
+      "sha256": "04a9f8310202f18620e98258a3da7aceb02d73c0f5e2dd44570f2a9770478377"
+    },
+    {
+      "id": "synthetic-1048576",
+      "bytes": 1048576,
+      "sha256": "e84ae0f46d814e575281101f0fd37ca47b767cfd73aa9d0feef5ecbac0c50afd"
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Security.Cryptography;
+
+namespace MoPhongLBAA
+{
+    internal class TheRFID
+    {
+        // luu thong tin cua the RFID
+        private int[] IdThe = Array.Empty<int>();
+        private int[] PsiThe = Array.Empty<int>();
+        private int PhiThe;
+        public void LuuDuLieu(int[] Id, int[] Psi, int Phi)
+        {
+            IdThe = (int[])Id.Clone();
+            PsiThe = (int[])Psi.Clone();
+            PhiThe = Phi;
+        }
+        public void HienThiDuLieu()
+        {
+            Console.WriteLine("ID: [" + string.Join(", ", IdThe) + "]");
+            Console.WriteLine("Psi: [" + string.Join(", ", PsiThe) + "]");
+            Console.WriteLine("Phi: " + PhiThe);
+        }
+        // Nhan R1 tu may chu
+        public void NhanR1(int[] R1)
+        {
+            Console.WriteLine("Nhan R1 tu may chu: [" + string.Join(", ", R1) + "]");
+        }
+        private int PhiPhayTrongPhien;
+
+        // Tao R2 la so khac 0; day la gia dinh cua ban mo phong
+        public int TaoR2NgauNhien(int Q, ChiPhiTinhToan ChiPhiThe)
+        {
+            int R2 = RandomNumberGenerator.GetInt32(1, Q);
+            ChiPhiThe.SoLanTaoNgauNhien++;
+            return R2;
+        }
+
+        // Tao R3; dem ca vector la mot R
+        public int[] TaoR3NgauNhien(int SoPhanTu, int Q, ChiPhiTinhToan ChiPhiThe)
+        {
+            int[] R3 = new int[SoPhanTu];
+            for (int ViTri = 0; ViTri < SoPhanTu; ViTri++)
+            {
+                R3[ViTri] = RandomNumberGenerator.GetInt32(Q);
+            }
+            ChiPhiThe.SoLanTaoNgauNhien++;
+            return R3;
+        }
+
+        // Tao thong diep the gui, theo gia dinh R2 la mot so
+        public (int[] PsiPhay, string Gamma) TaoThongDiep(int[] R1, int R2, int[] R3, int Q, ChiPhiTinhToan ChiPhiThe)
+        {
+            int[] IdPhay = new int[IdThe.Length];
+            int[] PsiPhay = new int[PsiThe.Length];
+
+            for (int ViTri = 0; ViTri < IdThe.Length; ViTri++)
+            {
+                IdPhay[ViTri] = PhepToanMaTran.TinhModulo(R2 * IdThe[ViTri], Q);
+            }
+            ChiPhiThe.SoLanNhanVectorSo++;
+
+            for (int ViTri = 0; ViTri < PsiThe.Length; ViTri++)
+            {
+                PsiPhay[ViTri] = PhepToanMaTran.TinhModulo(R2 * PsiThe[ViTri], Q);
+            }
+            ChiPhiThe.SoLanNhanVectorSo++;
+
+            PhiPhayTrongPhien = PhepToanMaTran.TinhModulo(R2 * PhiThe, Q);
+            ChiPhiThe.SoLanNhanHaiSo++;
+            string Gamma = HamBam.TinhGamma(IdPhay, R1, R3);
+            ChiPhiThe.SoLanBam++;
+            Console.WriteLine("R2 (gia tri kiem tra): " + R2);
+            Console.WriteLine("ID phay: [" + string.Join(", ", IdPhay) + "]");
+            Console.WriteLine("Psi phay: [" + string.Join(", ", PsiPhay) + "]");
+            Console.WriteLine("Phi phay: " + PhiPhayTrongPhien);
+            return (PsiPhay, Gamma);
+        }
+
+        // The kiem tra lambda ma may chu gui ve
+        public bool KiemTraMayChu(int[] R3, int[] R4, string Lambda, ChiPhiTinhToan ChiPhiThe)
+        {
+            string LambdaPhay = HamBam.TinhLambda(R3, R4, PhiPhayTrongPhien);
+            ChiPhiThe.SoLanBam++;
+            return LambdaPhay == Lambda;
+        }
+    }
+}

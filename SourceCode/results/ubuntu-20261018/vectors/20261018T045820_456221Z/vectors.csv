@@ -1,0 +1,181 @@
+tgId,tcId,parameter_set,expected_valid,actual_valid,status,detail
+1,1,ML-DSA-44,False,False,PASS,
+1,2,ML-DSA-44,False,False,PASS,
+1,3,ML-DSA-44,True,True,PASS,
+1,4,ML-DSA-44,False,False,PASS,
+1,5,ML-DSA-44,False,False,PASS,
+1,6,ML-DSA-44,False,False,PASS,
+1,7,ML-DSA-44,False,False,PASS,
+1,8,ML-DSA-44,False,False,PASS,
+1,9,ML-DSA-44,False,False,PASS,
+1,10,ML-DSA-44,False,False,PASS,
+1,11,ML-DSA-44,True,True,PASS,
+1,12,ML-DSA-44,False,False,PASS,
+1,13,ML-DSA-44,False,False,PASS,
+1,14,ML-DSA-44,False,False,PASS,
+1,15,ML-DSA-44,True,True,PASS,
+2,16,ML-DSA-44,False,,SKIP,Chỉ hỗ trợ external/pure
+2,17,ML-DSA-44,False,,SKIP,Chỉ hỗ trợ external/pure
+2,18,ML-DSA-44,False,,SKIP,Chỉ hỗ trợ external/pure
+2,19,ML-DSA-44,False,,SKIP,Chỉ hỗ trợ external/pure
+2,20,ML-DSA-44,False,,SKIP,Chỉ hỗ trợ external/pure
+2,21,ML-DSA-44,True,,SKIP,Chỉ hỗ trợ external/pure
+2,22,ML-DSA-44,False,,SKIP,Chỉ hỗ trợ external/pure
+2,23,ML-DSA-44,False,,SKIP,Chỉ hỗ trợ external/pure
+2,24,ML-DSA-44,False,,SKIP,Chỉ hỗ trợ external/pure
+2,25,ML-DSA-44,True,,SKIP,Chỉ hỗ trợ external/pure
+2,26,ML-DSA-44,False,,SKIP,Chỉ hỗ trợ external/pure
+2,27,ML-DSA-44,True,,SKIP,Chỉ hỗ trợ external/pure
+2,28,ML-DSA-44,False,,SKIP,Chỉ hỗ trợ external/pure
+2,29,ML-DSA-44,False,,SKIP,Chỉ hỗ trợ external/pure
+2,30,ML-DSA-44,False,,SKIP,Chỉ hỗ trợ external/pure
+3,31,ML-DSA-65,False,False,PASS,
+3,32,ML-DSA-65,False,False,PASS,
+3,33,ML-DSA-65,True,True,PASS,
+3,34,ML-DSA-65,False,False,PASS,
+3,35,ML-DSA-65,False,False,PASS,
+3,36,ML-DSA-65,False,False,PASS,
+3,37,ML-DSA-65,False,False,PASS,
+3,38,ML-DSA-65,False,False,PASS,
+3,39,ML-DSA-65,False,False,PASS,
+3,40,ML-DSA-65,False,False,PASS,
+3,41,ML-DSA-65,False,False,PASS,
+3,42,ML-DSA-65,False,False,PASS,
+3,43,ML-DSA-65,True,True,PASS,
+3,44,ML-DSA-65,True,True,PASS,
+3,45,ML-DSA-65,False,False,PASS,
+4,46,ML-DSA-65,True,,SKIP,Chỉ hỗ trợ external/pure
+4,47,ML-DSA-65,False,,SKIP,Chỉ hỗ trợ external/pure
+4,48,ML-DSA-65,False,,SKIP,Chỉ hỗ trợ external/pure
+4,49,ML-DSA-65,False,,SKIP,Chỉ hỗ trợ external/pure
+4,50,ML-DSA-65,False,,SKIP,Chỉ hỗ trợ external/pure
+4,51,ML-DSA-65,False,,SKIP,Chỉ hỗ trợ external/pure
+4,52,ML-DSA-65,True,,SKIP,Chỉ hỗ trợ external/pure
+4,53,ML-DSA-65,False,,SKIP,Chỉ hỗ trợ external/pure
+4,54,ML-DSA-65,True,,SKIP,Chỉ hỗ trợ external/pure
+4,55,ML-DSA-65,False,,SKIP,Chỉ hỗ trợ external/pure
+4,56,ML-DSA-65,False,,SKIP,Chỉ hỗ trợ external/pure
+4,57,ML-DSA-65,False,,SKIP,Chỉ hỗ trợ external/pure
+4,58,ML-DSA-65,False,,SKIP,Chỉ hỗ trợ external/pure
+4,59,ML-DSA-65,False,,SKIP,Chỉ hỗ trợ external/pure
+4,60,ML-DSA-65,False,,SKIP,Chỉ hỗ trợ external/pure
+5,61,ML-DSA-87,False,False,PASS,
+5,62,ML-DSA-87,False,False,PASS,
+5,63,ML-DSA-87,True,True,PASS,
+5,64,ML-DSA-87,False,False,PASS,
+5,65,ML-DSA-87,False,False,PASS,
+5,66,ML-DSA-87,False,False,PASS,
+5,67,ML-DSA-87,True,True,PASS,
+5,68,ML-DSA-87,False,False,PASS,
+5,69,ML-DSA-87,False,False,PASS,
+5,70,ML-DSA-87,True,True,PASS,
+5,71,ML-DSA-87,False,False,PASS,
+5,72,ML-DSA-87,False,False,PASS,
+5,73,ML-DSA-87,False,False,PASS,
+5,74,ML-DSA-87,False,False,PASS,
+5,75,ML-DSA-87,False,False,PASS,
+6,76,ML-DSA-87,False,,SKIP,Chỉ hỗ trợ external/pure
+6,77,ML-DSA-87,False,,SKIP,Chỉ hỗ trợ external/pure
+6,78,ML-DSA-87,False,,SKIP,Chỉ hỗ trợ external/pure
+6,79,ML-DSA-87,False,,SKIP,Chỉ hỗ trợ external/pure
+6,80,ML-DSA-87,True,,SKIP,Chỉ hỗ trợ external/pure
+6,81,ML-DSA-87,False,,SKIP,Chỉ hỗ trợ external/pure
+6,82,ML-DSA-87,False,,SKIP,Chỉ hỗ trợ external/pure
+6,83,ML-DSA-87,False,,SKIP,Chỉ hỗ trợ external/pure
+6,84,ML-DSA-87,False,,SKIP,Chỉ hỗ trợ external/pure
+6,85,ML-DSA-87,True,,SKIP,Chỉ hỗ trợ external/pure
+6,86,ML-DSA-87,False,,SKIP,Chỉ hỗ trợ external/pure
+6,87,ML-DSA-87,False,,SKIP,Chỉ hỗ trợ external/pure
+6,88,ML-DSA-87,False,,SKIP,Chỉ hỗ trợ external/pure
+6,89,ML-DSA-87,True,,SKIP,Chỉ hỗ trợ external/pure
+6,90,ML-DSA-87,False,,SKIP,Chỉ hỗ trợ external/pure
+7,91,ML-DSA-44,True,,SKIP,Chỉ hỗ trợ external/pure
+7,92,ML-DSA-44,False,,SKIP,Chỉ hỗ trợ external/pure
+7,93,ML-DSA-44,False,,SKIP,Chỉ hỗ trợ external/pure
+7,94,ML-DSA-44,False,,SKIP,Chỉ hỗ trợ external/pure
+7,95,ML-DSA-44,False,,SKIP,Chỉ hỗ trợ external/pure
+7,96,ML-DSA-44,True,,SKIP,Chỉ hỗ trợ external/pure
+7,97,ML-DSA-44,False,,SKIP,Chỉ hỗ trợ external/pure
+7,98,ML-DSA-44,False,,SKIP,Chỉ hỗ trợ external/pure
+7,99,ML-DSA-44,True,,SKIP,Chỉ hỗ trợ external/pure
+7,100,ML-DSA-44,False,,SKIP,Chỉ hỗ trợ external/pure
+7,101,ML-DSA-44,False,,SKIP,Chỉ hỗ trợ external/pure
+7,102,ML-DSA-44,False,,SKIP,Chỉ hỗ trợ external/pure
+7,103,ML-DSA-44,False,,SKIP,Chỉ hỗ trợ external/pure
+7,104,ML-DSA-44,False,,SKIP,Chỉ hỗ trợ external/pure
+7,105,ML-DSA-44,False,,SKIP,Chỉ hỗ trợ external/pure
+8,106,ML-DSA-44,False,,SKIP,Chỉ hỗ trợ external/pure
+8,107,ML-DSA-44,False,,SKIP,Chỉ hỗ trợ external/pure
+8,108,ML-DSA-44,False,,SKIP,Chỉ hỗ trợ external/pure
+8,109,ML-DSA-44,False,,SKIP,Chỉ hỗ trợ external/pure
+8,110,ML-DSA-44,False,,SKIP,Chỉ hỗ trợ external/pure
+8,111,ML-DSA-44,False,,SKIP,Chỉ hỗ trợ external/pure
+8,112,ML-DSA-44,True,,SKIP,Chỉ hỗ trợ external/pure
+8,113,ML-DSA-44,False,,SKIP,Chỉ hỗ trợ external/pure
+8,114,ML-DSA-44,True,,SKIP,Chỉ hỗ trợ external/pure
+8,115,ML-DSA-44,False,,SKIP,Chỉ hỗ trợ external/pure
+8,116,ML-DSA-44,True,,SKIP,Chỉ hỗ trợ external/pure
+8,117,ML-DSA-44,False,,SKIP,Chỉ hỗ trợ external/pure
+8,118,ML-DSA-44,False,,SKIP,Chỉ hỗ trợ external/pure
+8,119,ML-DSA-44,False,,SKIP,Chỉ hỗ trợ external/pure
+8,120,ML-DSA-44,False,,SKIP,Chỉ hỗ trợ external/pure
+9,121,ML-DSA-65,True,,SKIP,Chỉ hỗ trợ external/pure
+9,122,ML-DSA-65,True,,SKIP,Chỉ hỗ trợ external/pure
+9,123,ML-DSA-65,False,,SKIP,Chỉ hỗ trợ external/pure
+9,124,ML-DSA-65,False,,SKIP,Chỉ hỗ trợ external/pure
+9,125,ML-DSA-65,False,,SKIP,Chỉ hỗ trợ external/pure
+9,126,ML-DSA-65,False,,SKIP,Chỉ hỗ trợ external/pure
+9,127,ML-DSA-65,False,,SKIP,Chỉ hỗ trợ external/pure
+9,128,ML-DSA-65,True,,SKIP,Chỉ hỗ trợ external/pure
+9,129,ML-DSA-65,False,,SKIP,Chỉ hỗ trợ external/pure
+9,130,ML-DSA-65,False,,SKIP,Chỉ hỗ trợ external/pure
+9,131,ML-DSA-65,False,,SKIP,Chỉ hỗ trợ external/pure
+9,132,ML-DSA-65,False,,SKIP,Chỉ hỗ trợ external/pure
+9,133,ML-DSA-65,False,,SKIP,Chỉ hỗ trợ external/pure
+9,134,ML-DSA-65,False,,SKIP,Chỉ hỗ trợ external/pure
+9,135,ML-DSA-65,False,,SKIP,Chỉ hỗ trợ external/pure
+10,136,ML-DSA-65,False,,SKIP,Chỉ hỗ trợ external/pure
+10,137,ML-DSA-65,False,,SKIP,Chỉ hỗ trợ external/pure
+10,138,ML-DSA-65,False,,SKIP,Chỉ hỗ trợ external/pure
+10,139,ML-DSA-65,False,,SKIP,Chỉ hỗ trợ external/pure
+10,140,ML-DSA-65,False,,SKIP,Chỉ hỗ trợ external/pure
+10,141,ML-DSA-65,False,,SKIP,Chỉ hỗ trợ external/pure
+10,142,ML-DSA-65,False,,SKIP,Chỉ hỗ trợ external/pure
+10,143,ML-DSA-65,True,,SKIP,Chỉ hỗ trợ external/pure
+10,144,ML-DSA-65,False,,SKIP,Chỉ hỗ trợ external/pure
+10,145,ML-DSA-65,False,,SKIP,Chỉ hỗ trợ external/pure
+10,146,ML-DSA-65,True,,SKIP,Chỉ hỗ trợ external/pure
+10,147,ML-DSA-65,False,,SKIP,Chỉ hỗ trợ external/pure
+10,148,ML-DSA-65,False,,SKIP,Chỉ hỗ trợ external/pure
+10,149,ML-DSA-65,False,,SKIP,Chỉ hỗ trợ external/pure
+10,150,ML-DSA-65,True,,SKIP,Chỉ hỗ trợ external/pure
+11,151,ML-DSA-87,False,,SKIP,Chỉ hỗ trợ external/pure
+11,152,ML-DSA-87,False,,SKIP,Chỉ hỗ trợ external/pure
+11,153,ML-DSA-87,False,,SKIP,Chỉ hỗ trợ external/pure
+11,154,ML-DSA-87,False,,SKIP,Chỉ hỗ trợ external/pure
+11,155,ML-DSA-87,False,,SKIP,Chỉ hỗ trợ external/pure
+11,156,ML-DSA-87,False,,SKIP,Chỉ hỗ trợ external/pure
+11,157,ML-DSA-87,True,,SKIP,Chỉ hỗ trợ external/pure
+11,158,ML-DSA-87,True,,SKIP,Chỉ hỗ trợ external/pure
+11,159,ML-DSA-87,True,,SKIP,Chỉ hỗ trợ external/pure
+11,160,ML-DSA-87,False,,SKIP,Chỉ hỗ trợ external/pure
+11,161,ML-DSA-87,False,,SKIP,Chỉ hỗ trợ external/pure
+11,162,ML-DSA-87,False,,SKIP,Chỉ hỗ trợ external/pure
+11,163,ML-DSA-87,False,,SKIP,Chỉ hỗ trợ external/pure
+11,164,ML-DSA-87,False,,SKIP,Chỉ hỗ trợ external/pure
+11,165,ML-DSA-87,False,,SKIP,Chỉ hỗ trợ external/pure
+12,166,ML-DSA-87,False,,SKIP,Chỉ hỗ trợ external/pure
+12,167,ML-DSA-87,False,,SKIP,Chỉ hỗ trợ external/pure
+12,168,ML-DSA-87,True,,SKIP,Chỉ hỗ trợ external/pure
+12,169,ML-DSA-87,False,,SKIP,Chỉ hỗ trợ external/pure
+12,170,ML-DSA-87,False,,SKIP,Chỉ hỗ trợ external/pure
+12,171,ML-DSA-87,False,,SKIP,Chỉ hỗ trợ external/pure
+12,172,ML-DSA-87,False,,SKIP,Chỉ hỗ trợ external/pure
+12,173,ML-DSA-87,False,,SKIP,Chỉ hỗ trợ external/pure
+12,174,ML-DSA-87,False,,SKIP,Chỉ hỗ trợ external/pure
+12,175,ML-DSA-87,False,,SKIP,Chỉ hỗ trợ external/pure
+12,176,ML-DSA-87,False,,SKIP,Chỉ hỗ trợ external/pure
+12,177,ML-DSA-87,False,,SKIP,Chỉ hỗ trợ external/pure
+12,178,ML-DSA-87,True,,SKIP,Chỉ hỗ trợ external/pure
+12,179,ML-DSA-87,False,,SKIP,Chỉ hỗ trợ external/pure
+12,180,ML-DSA-87,True,,SKIP,Chỉ hỗ trợ external/pure

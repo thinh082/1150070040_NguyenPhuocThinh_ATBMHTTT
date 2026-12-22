@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Secrets & generated keys (NEVER commit)
+*.pem
+*.key
+id_ed25519*
+id_rsa*
+SourceCode/keys/
+SourceCode/work/
+
+# IDE / Build artifacts
+.vs/
+bin/
+obj/
+.DS_Store
+Thumbs.db

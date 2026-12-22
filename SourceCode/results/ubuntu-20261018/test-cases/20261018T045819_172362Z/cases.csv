@@ -1,0 +1,25 @@
+algorithm,case,expected,actual,matched,detail
+rsa-pss,original,valid,valid,True,
+rsa-pss,modified_document,invalid,invalid,True,
+rsa-pss,wrong_public_key,invalid,invalid,True,
+rsa-pss,modified_signature,invalid,invalid,True,
+rsa-pss,truncated_signature,rejected,invalid,True,
+rsa-pss,malformed_key,error,error,True,OpenSSL lỗi (exit 1): Could not find private key of Public Key from /tmp/signature-tests-_xrwm13w/broken-public.pem
+rsa-pss,missing_document,error,error,True,Không tìm thấy file: /tmp/signature-tests-_xrwm13w/missing.txt
+rsa-pss,empty_document,valid,valid,True,
+ecdsa,original,valid,valid,True,
+ecdsa,modified_document,invalid,invalid,True,
+ecdsa,wrong_public_key,invalid,invalid,True,
+ecdsa,modified_signature,invalid,invalid,True,
+ecdsa,truncated_signature,rejected,invalid,True,
+ecdsa,malformed_key,error,error,True,OpenSSL lỗi (exit 1): Could not find private key of Public Key from /tmp/signature-tests-_xrwm13w/broken-public.pem
+ecdsa,missing_document,error,error,True,Không tìm thấy file: /tmp/signature-tests-_xrwm13w/missing.txt
+ecdsa,empty_document,valid,valid,True,
+ml-dsa,empty_document,error,error,True,"Backend pkeyutl ML-DSA của demo chưa hỗ trợ file rỗng; đây là giới hạn CLI, không phải ML-DSA."
+ml-dsa,original,valid,valid,True,
+ml-dsa,modified_document,invalid,invalid,True,
+ml-dsa,wrong_public_key,invalid,invalid,True,
+ml-dsa,modified_signature,invalid,invalid,True,
+ml-dsa,truncated_signature,rejected,invalid,True,
+ml-dsa,malformed_key,error,error,True,OpenSSL lỗi (exit 1): Could not find private key of Public Key from /tmp/signature-tests-_xrwm13w/broken-public.pem
+ml-dsa,missing_document,error,error,True,Không tìm thấy file: /tmp/signature-tests-_xrwm13w/missing.txt

@@ -1,0 +1,2 @@
+Đây là tài liệu mẫu cho demo chữ ký số giữa kỳ.
+Hệ thống ký trên các byte của file, không diễn giải nội dung tài liệu.

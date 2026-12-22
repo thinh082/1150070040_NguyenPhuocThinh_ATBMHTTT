@@ -1,0 +1,6 @@
+* text=auto
+*.py text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+# Giữ nguyên byte của vector và manifest để checksum không đổi sau git clone.
+vector-mldsa/*.json -text

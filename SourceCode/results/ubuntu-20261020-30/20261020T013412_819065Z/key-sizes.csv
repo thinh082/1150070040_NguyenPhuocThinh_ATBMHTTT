@@ -1,0 +1,10 @@
+round,algorithm,private_pem_bytes,public_pem_bytes,private_der_bytes,public_spki_der_bytes
+1,rsa-pss,2484,625,1767,422
+1,ecdsa,241,178,121,91
+1,ml-dsa,3613,1860,2626,1334
+2,rsa-pss,2484,625,1768,422
+2,ecdsa,241,178,121,91
+2,ml-dsa,3613,1860,2626,1334
+3,rsa-pss,2484,625,1767,422
+3,ecdsa,241,178,121,91
+3,ml-dsa,3613,1860,2626,1334

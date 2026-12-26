@@ -1,0 +1,18 @@
+{
+  "source_url": "https://github.com/usnistgov/ACVP-Server/tree/master/gen-val/json-files/ML-DSA-sigVer-FIPS204",
+  "source_commit": null,
+  "original_download_date": null,
+  "recorded_at_utc": "2026-10-17T15:30:06.773423+00:00",
+  "provenance": "Copied byte-for-byte from user-provided vector-mldsa files. Original upstream commit and download date not independently verified.",
+  "usage_note": "Public NIST ACVP test vector source claimed by user; preserve attribution. See SOURCES.md for terms and provenance limitations.",
+  "files": {
+    "prompt.json": {
+      "sha256": "e2cba4589389756fa0bea1a7e6837138bf0a81f9d14234c9ee8f6d33caa1654e",
+      "bytes": 3125947
+    },
+    "expectedResults.json": {
+      "sha256": "e1d84ef1b2f35196278ab0b0ed6a46ec62cc03d2dfa92c564199e1999bfb8ea6",
+      "bytes": 13956
+    }
+  }
+}

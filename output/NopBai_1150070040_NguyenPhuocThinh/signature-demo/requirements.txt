@@ -1,0 +1,2 @@
+# Python >= 3.10. Khong can cai thu vien Python ben ngoai.
+# Can OpenSSL CLI 3.5.x; ban tren Ubuntu cua nhom: 3.5.9.

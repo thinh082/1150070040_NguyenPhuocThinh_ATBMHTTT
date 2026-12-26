@@ -1,0 +1,17 @@
+{
+  "scope": "ML-DSA sigVer external/pure only; not NIST certification",
+  "total_vectors": 180,
+  "selected": 45,
+  "counts": {
+    "PASS": 45,
+    "SKIP": 135
+  },
+  "expected_valid_selected": 9,
+  "expected_invalid_selected": 36,
+  "false_accepts": 0,
+  "false_rejects": 0,
+  "input_sha256": {
+    "prompt.json": "e2cba4589389756fa0bea1a7e6837138bf0a81f9d14234c9ee8f6d33caa1654e",
+    "expectedResults.json": "e1d84ef1b2f35196278ab0b0ed6a46ec62cc03d2dfa92c564199e1999bfb8ea6"
+  }
+}

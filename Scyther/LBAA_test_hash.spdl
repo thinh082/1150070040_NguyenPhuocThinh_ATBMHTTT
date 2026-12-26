@@ -1,0 +1,50 @@
+hashfunction Bam;
+hashfunction Nhan;
+
+protocol LBAAFigure4(Tag, Server)
+{
+    role Tag
+    {
+        fresh ID, Phi, Psi: Nonce;
+        fresh R2, R3: Nonce;
+        var R1, R4: Nonce;
+        var Lambda: Ticket;
+
+        recv_1(Server, Tag, R1);
+
+        // step 1: Nhan la phep tinh ky hieu; chua phai nhan modulo.
+        send_2(Tag, Server, Nhan(R2, Psi), Bam(Nhan(R2, ID), R1, R3), R3);
+
+        // step 2: CHUA kiem tra Lambda = Bam(R3, R4, PhiPhay).
+        recv_3(Server, Tag, R4, Lambda);
+
+        // step 3: Bon claim Secret theo Figure 4 cua bai bao.
+        claim_Tag1(Tag, Secret, ID);
+        claim_Tag2(Tag, Secret, Phi);
+        claim_Tag3(Tag, Secret, Psi);
+        claim_Tag4(Tag, Secret, R2);
+
+        // step 4: Kiem tra vai tro co the di den cac claim hay khong.
+        claim_TagDenBuoc(Tag, Reachable);
+    }
+
+    role Server
+    {
+        fresh S1, R1, R4, PhiHaiPhay: Nonce;
+        var R3: Nonce;
+        var PsiPhay, Gamma: Ticket;
+
+        send_1(Server, Tag, R1);
+
+        // step 5: CHUA kiem tra Gamma hay suy ra ID tu PsiPhay.
+        recv_2(Tag, Server, PsiPhay, Gamma, R3);
+
+        // step 6: PhiHaiPhay o day la ky hieu moi, chua tinh tu S1.
+        send_3(Server, Tag, R4, Bam(R3, R4, PhiHaiPhay));
+
+        // step 7: Claim Secret s1 theo Figure 4 cua bai bao.
+        claim_Server4(Server, Secret, S1);
+        claim_ServerDenBuoc(Server, Reachable);
+    }
+}
+
